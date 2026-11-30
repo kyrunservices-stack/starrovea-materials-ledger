@@ -29,7 +29,9 @@ function safeSet(key, value) {
 export async function createStore(handlers) {
   let config = null;
   try {
-    const res = await fetch('api/config', { cache: 'no-store' });
+    // Give up quickly on a slow or patchy connection rather than leave the
+    // operator looking at "Loading ledger…".
+    const res = await fetch('api/config', { cache: 'no-store', signal: AbortSignal.timeout(3000) });
     if (res.ok) config = await res.json();
   } catch {
     // Opened from a static host, a file, or offline: local mode.

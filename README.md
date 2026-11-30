@@ -14,6 +14,8 @@ Press **+ Add Grid** for another grid. **Delete grid** asks for confirmation bef
 
 ---
 
+**Live app:** <https://kyrunservices-stack.github.io/starrovea-materials-ledger/>. Open it on any phone, tablet or computer and install it (section 2). Every change pushed to `main` is tested and republished automatically.
+
 ## 1. Where the totals are saved: local or shared
 
 The app runs in one of two modes. The box at the bottom of the page always says which one you are in.
