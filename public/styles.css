@@ -1,0 +1,266 @@
+/* House Of Starrovea Materials Ledger
+   White background, black outlines, Times New Roman at 14pt throughout. */
+
+:root {
+  --title-green: #0b3d1e;  /* dark green title */
+  --withdraw-red: #b3261e; /* Withdraw box: always red */
+  --add-green: #2e7d32;    /* Add box: always green */
+  --outline: #000000;
+  --page: #ffffff;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--page);
+  color: #000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14pt;
+  line-height: 1.35;
+}
+
+button, input { font: inherit; color: inherit; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+/* ---------- header ---------- */
+
+.app-header {
+  padding: 20px 16px 4px;
+  text-align: center;
+}
+.app-header h1 {
+  margin: 0 0 14px;
+  color: var(--title-green);
+  font-size: 2em;
+  font-weight: bold;
+  line-height: 1.15;
+}
+@media (max-width: 480px) {
+  .app-header h1 { font-size: 1.6em; }
+}
+
+.toolbar { display: flex; justify-content: center; }
+.toolbar.bottom { margin-top: 4px; }
+
+.add-grid-btn {
+  background: var(--title-green);
+  color: #fff;
+  border: 2px solid var(--outline);
+  padding: 10px 26px;
+  min-height: 48px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.add-grid-btn:hover { background: #145c2f; }
+
+.announce { min-height: 1.4em; margin: 10px 0 0; }
+.announce.error { color: var(--withdraw-red); font-weight: bold; }
+
+/* ---------- grids ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+}
+
+.loading, .empty { text-align: center; }
+
+.grid {
+  border: 2px solid var(--outline);
+  background: #fff;
+  padding: 14px;
+  margin: 0 0 22px;
+}
+
+.grid-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+
+.grid-title {
+  flex: 1 1 260px;
+  min-width: 0;
+  border: 2px solid var(--outline);
+  background: #fff;
+  padding: 8px 10px;
+  font-weight: bold;
+  min-height: 48px;
+}
+.grid-title::placeholder { color: #555; font-weight: normal; }
+
+.delete-btn {
+  flex: 0 0 auto;
+  background: #fff;
+  color: var(--withdraw-red);
+  border: 2px solid var(--outline);
+  padding: 8px 16px;
+  min-height: 48px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.delete-btn:hover { background: #fdecea; }
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .boxes { grid-template-columns: 1fr; }
+}
+
+.box {
+  border: 2px solid var(--outline);
+  padding: 12px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.box-total { background: #fff; }
+.box-withdraw { background: var(--withdraw-red); color: #fff; }
+.box-add { background: var(--add-green); color: #fff; }
+
+/* Permanent labels: plain text, not editable or selectable. */
+.box-label {
+  font-weight: bold;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Number boxes: wide enough for 11+ digits (and up to 15 + 3 decimals). */
+.num {
+  width: 100%;
+  min-width: 18ch;
+  border: 2px solid var(--outline);
+  background: #fff;
+  color: #000;
+  padding: 10px 8px;
+  min-height: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.num::placeholder { color: #666; }
+.num[aria-invalid="true"] { background: #fff4f2; box-shadow: inset 0 0 0 2px var(--withdraw-red); }
+.total-input { font-weight: bold; }
+
+.readout {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.35em;
+  overflow-wrap: anywhere;
+}
+
+.box-btn {
+  background: #fff;
+  color: #000;
+  border: 2px solid var(--outline);
+  min-height: 48px;
+  padding: 8px 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.box-btn:hover { background: #f1f1f1; }
+
+.message { min-height: 1.4em; margin: 10px 0 0; }
+.message.ok { color: var(--title-green); font-weight: bold; }
+.message.error { color: var(--withdraw-red); font-weight: bold; }
+
+/* Visual feedback on the Total box after a change. */
+@keyframes flash-add { from { background: #b9e4bd; } to { background: #fff; } }
+@keyframes flash-withdraw { from { background: #f6c2bd; } to { background: #fff; } }
+@keyframes flash-set { from { background: #e6e6e6; } to { background: #fff; } }
+.box-total.flash-add { animation: flash-add 1.2s ease-out; }
+.box-total.flash-withdraw { animation: flash-withdraw 1.2s ease-out; }
+.box-total.flash-set { animation: flash-set 1.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .box-total.flash-add, .box-total.flash-withdraw, .box-total.flash-set { animation: none; }
+}
+
+/* ---------- footer ---------- */
+
+.app-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 28px;
+  display: grid;
+  gap: 12px;
+}
+.mode {
+  border: 2px solid var(--outline);
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+}
+.mode.shared strong { color: var(--title-green); }
+.mode.warning strong { color: var(--withdraw-red); }
+
+.backup { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.plain-btn {
+  background: #fff;
+  color: #000;
+  border: 2px solid var(--outline);
+  padding: 8px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.plain-btn:hover { background: #f1f1f1; }
+.file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-btn:focus-within { outline: 3px solid #000; outline-offset: 2px; }
+
+/* ---------- dialogs ---------- */
+
+dialog {
+  border: 2px solid var(--outline);
+  background: #fff;
+  color: #000;
+  padding: 20px;
+  width: min(460px, calc(100vw - 32px));
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog h2 { margin: 0 0 10px; font-size: 1.2em; }
+dialog input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 4px;
+  border: 2px solid var(--outline);
+  padding: 10px;
+  min-height: 48px;
+}
+.dialog-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.danger-btn {
+  background: var(--withdraw-red);
+  color: #fff;
+  border: 2px solid var(--outline);
+  padding: 8px 16px;
+  min-height: 44px;
+  font-weight: bold;
+  cursor: pointer;
+}

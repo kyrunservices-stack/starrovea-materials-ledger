@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>House Of Starrovea Materials Ledger</title>
+  <meta name="description" content="Track material totals: add to and withdraw from each grid.">
+  <meta name="theme-color" content="#0b3d1e">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Starrovea Ledger">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>House Of Starrovea Materials Ledger</h1>
+    <div class="toolbar">
+      <button type="button" class="add-grid-btn" data-action="add-grid">+ Add Grid</button>
+    </div>
+    <p id="announce" class="announce" role="status" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <p id="loading" class="loading">Loading ledger&hellip;</p>
+    <div id="grids"></div>
+    <p id="empty" class="empty" hidden>There are no grids. Press &ldquo;+ Add Grid&rdquo; to create one.</p>
+    <div class="toolbar bottom">
+      <button type="button" class="add-grid-btn" data-action="add-grid">+ Add Grid</button>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div id="mode" class="mode">
+      <strong id="mode-label"></strong>
+      <span id="mode-detail"></span>
+    </div>
+    <div class="backup">
+      <button type="button" id="export-btn" class="plain-btn">Download backup</button>
+      <label class="plain-btn file-btn">
+        Restore from backup&hellip;
+        <input type="file" id="import-input" accept="application/json,.json">
+      </label>
+    </div>
+  </footer>
+
+  <template id="grid-template">
+    <section class="grid">
+      <div class="grid-head">
+        <label class="visually-hidden" data-for="title">Grid title</label>
+        <input class="grid-title" data-id="title" type="text" maxlength="80"
+               placeholder="Type a name for this grid" autocomplete="off" spellcheck="false">
+        <button type="button" class="delete-btn">Delete grid</button>
+      </div>
+      <div class="boxes">
+        <div class="box box-total">
+          <label class="box-label" data-for="total">Total</label>
+          <input class="num total-input" data-id="total" type="text" inputmode="decimal"
+                 autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <span class="readout" aria-hidden="true"></span>
+        </div>
+        <form class="box box-withdraw" novalidate>
+          <label class="box-label" data-for="withdraw">Withdraw</label>
+          <input class="num" data-id="withdraw" type="text" inputmode="decimal"
+                 autocomplete="off" spellcheck="false" placeholder="Amount" enterkeyhint="done">
+          <button type="submit" class="box-btn">Withdraw</button>
+        </form>
+        <form class="box box-add" novalidate>
+          <label class="box-label" data-for="add">Add</label>
+          <input class="num" data-id="add" type="text" inputmode="decimal"
+                 autocomplete="off" spellcheck="false" placeholder="Amount" enterkeyhint="done">
+          <button type="submit" class="box-btn">Add</button>
+        </form>
+      </div>
+      <p class="message" role="status" aria-live="polite"></p>
+    </section>
+  </template>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-body"></p>
+      <div class="dialog-buttons">
+        <button value="cancel" class="plain-btn" autofocus>Cancel</button>
+        <button value="confirm" id="confirm-ok" class="danger-btn"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="code-dialog" aria-labelledby="code-title">
+    <form method="dialog" id="code-form">
+      <h2 id="code-title">Shared ledger access code</h2>
+      <p id="code-hint">Enter the access code given to you by the ledger administrator.</p>
+      <label for="code-input">Access code</label>
+      <input id="code-input" type="password" autocomplete="current-password" required>
+      <div class="dialog-buttons">
+        <button value="ok" class="add-grid-btn">Open ledger</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

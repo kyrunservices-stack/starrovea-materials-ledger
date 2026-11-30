@@ -1,0 +1,16 @@
+{
+  "name": "starrovea-materials-ledger",
+  "version": "1.0.0",
+  "description": "House Of Starrovea Materials Ledger: track material totals with add and withdraw grids.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}
